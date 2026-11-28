@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Section } from "@/components/ui/section";
 import { useLanguage } from "@/components/language-provider";
 
@@ -21,6 +22,31 @@ export default function NewsPage() {
             ? "The latest updates, new features, and stories from Kling AI."
             : "Cập nhật những thông tin, tính năng mới và bài viết đáng chú ý về Kling AI."}
         </p>
+      </div>
+
+      <div className="mt-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground/55">
+          {isEn ? "GUIDES" : "HƯỚNG DẪN"}
+        </p>
+        <article className="mt-4 rounded-[var(--radius-box)] border border-border bg-surface p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground/55">
+            {isEn ? "Kling API · Getting started" : "Kling API · Bắt đầu"}
+          </p>
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
+            <Link href="/news/huong-dan-tich-hop-kling-api" className="hover:opacity-70">
+              {isEn ? "How to integrate Kling API into your product" : "Hướng dẫn tích hợp Kling API vào sản phẩm"}
+            </Link>
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-foreground/70 sm:text-base">
+            {isEn
+              ? "Understand the essentials, from preparing your API access to displaying AI-generated images or videos."
+              : "Tìm hiểu các bước cơ bản, từ chuẩn bị quyền truy cập API đến hiển thị hình ảnh hoặc video do AI tạo ra."}
+          </p>
+          <Link href="/news/huong-dan-tich-hop-kling-api" className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-foreground hover:opacity-90">
+            {isEn ? "Read the guide" : "Đọc hướng dẫn"}
+            <span className="ml-2" aria-hidden="true">→</span>
+          </Link>
+        </article>
       </div>
 
       <div className="mt-10">
