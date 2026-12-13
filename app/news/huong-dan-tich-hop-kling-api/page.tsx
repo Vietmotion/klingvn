@@ -1,6 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import oni from "@/img/Oniwire workflow.jpg";
+import oniAuth from "@/img/Oniwire workflow - Authentication.jpg";
+import comfy from "@/img/Comfy Workflow.jpg";
+import comfyAuth from "@/img/Comfy Workflow - Authentication.jpg";
 import { useLanguage } from "@/components/language-provider";
 import { Section } from "@/components/ui/section";
 
@@ -43,6 +48,27 @@ const content = {
       "Kiểm tra cách lưu file, quyền sử dụng dữ liệu, chính sách riêng tư và điều khoản thương mại.",
       "Thử một yêu cầu nhỏ và kiểm tra kết quả cùng chi phí trước khi mở rộng.",
     ],
+    localTitle: "Ví dụ thực tế: thiết lập workflow trên máy cá nhân",
+    localIntro: "Trong hai ví dụ đang được đội ngũ Kling AI Việt Nam thử nghiệm, bạn sắp xếp các bước trên máy cá nhân. Mỗi khối (node) đảm nhận một việc. Khi bạn chạy workflow, Kling xử lý yêu cầu tạo ảnh hoặc video qua API rồi trả kết quả về công cụ bạn đang dùng.",
+    zoom: "Nhấn vào ảnh để xem kích thước đầy đủ.",
+    workflows: [
+      {
+        title: "Oniwire – Tạo ảnh ngay trong bố cục thiết kế",
+        description: "Chọn Generate Image, nhập mô tả và nối đầu ra layer với đầu vào in của Output. Trong ví dụ này, nhóm chọn độ phân giải 2K và tỷ lệ 1:1 để tạo ảnh nhóm bạn ở quán cà phê. Bạn có thể chỉnh vị trí ảnh trong bố cục hoặc tải ảnh xuống.",
+        overview: "Ảnh nhóm bạn trong khung thiết kế và kết nối từ Generate Image đến Output trên Oniwire.",
+        auth: "Nút Add API key được khoanh xanh trong bảng Inspector.",
+        detail: "Khi chọn Generate Image, bạn sẽ thấy nút Add API key trong bảng Inspector. Đây là nơi kết nối với Kling trong bản thử nghiệm này. Nút Generate cho biết mỗi lần tạo ảnh sẽ dùng credit.",
+      },
+      {
+        title: "ComfyUI – Dùng chung xác thực cho hai nhánh tạo ảnh và video",
+        description: "Ở nhánh trên, Kling Image Generation tạo ảnh chú chó từ mô tả và gửi ảnh đến Preview Image để xem trước. Ở nhánh dưới, bạn chọn một ảnh đã lưu bằng Load Image, mô tả chuyển động trong Kling Image to Video rồi chuyển đường dẫn video đến Kling Fast Video Saver để lưu tệp.",
+        overview: "Hai nhánh ComfyUI dùng chung Kling AI Authentication, với Load Image làm đầu vào riêng cho video.",
+        auth: "Mũi tên đỏ chỉ đường nối giữa hai cổng auth trong bộ node kling-direct.",
+        detail: "Với bộ node kling-direct trong hình, nối cổng auth của Kling AI Authentication đến cổng auth của cả hai node tạo nội dung. Bạn chỉ cần cấu hình xác thực ở một nơi. Hãy xóa khóa khỏi tệp workflow trước khi chia sẻ.",
+      },
+    ],
+    adapt: "Áp dụng trên nền tảng của bạn",
+    localExample: "Bạn cũng có thể xây dựng quy trình tương tự trên nền tảng của mình nếu nền tảng đó hỗ trợ kết nối API. Ví dụ, với một cửa hàng trực tuyến, bạn có thể chọn ảnh từ danh mục sản phẩm, nhập mô tả chuyển động rồi nhấn tạo video. Khi Kling xử lý xong, hệ thống có thể lưu video vào thư viện để bạn xem lại trước khi đăng.",
     helpTitle: "Cần nhờ developer hoặc AI hỗ trợ?",
     help: "Bạn có thể dùng mẫu dưới đây để trao đổi với developer hoặc công cụ AI. Chỉ chia sẻ tài liệu công khai; không gửi API key thật vào chat.",
     prompt: "Hãy giúp tôi tích hợp API tạo ảnh/video vào ứng dụng của tôi. Tôi dùng [công nghệ frontend] và [công nghệ backend]. Hãy tạo luồng gửi yêu cầu, theo dõi tác vụ và hiển thị kết quả; giữ API key ở backend, xử lý lỗi và giới hạn chi phí. Hướng dẫn tôi cấu hình key bằng biến môi trường, nhưng đừng yêu cầu tôi gửi key thật vào chat.",
@@ -91,6 +117,27 @@ const content = {
       "Review file storage, data usage rights, privacy policies and commercial terms.",
       "Test one small request and check the result and cost before scaling up.",
     ],
+    localTitle: "A practical example: setting up a local workflow",
+    localIntro: "In these two setups tested by the Kling AI Vietnam team, you arrange the steps on your computer. Each block, called a node, handles one task. When you run the workflow, Kling processes the image or video request through its API and returns the result to your tool.",
+    zoom: "Select an image to view it at full size.",
+    workflows: [
+      {
+        title: "Oniwire – Generate an image inside your layout",
+        description: "Select Generate Image, enter a prompt and connect its layer output to the in port on Output. The team chose 2K resolution and a 1:1 aspect ratio for this photo of friends in a café. You can reposition the image in your layout or download it.",
+        overview: "Oniwire canvas with a café scene and Generate Image connected to Output.",
+        auth: "The Add API key button highlighted in blue in the Inspector.",
+        detail: "Select Generate Image to reveal Add API key in the Inspector. This is where you connect to Kling in this setup. The Generate button indicates that each generation uses credits.",
+      },
+      {
+        title: "ComfyUI – Share authentication across image and video branches",
+        description: "In the upper branch, Kling Image Generation turns a prompt into a puppy photo and sends it to Preview Image. In the lower branch, choose a saved file with Load Image, describe the motion in Kling Image to Video and pass the video URL to Kling Fast Video Saver to save the file.",
+        overview: "Two ComfyUI branches share Kling AI Authentication, with a separate Load Image input for video.",
+        auth: "A red arrow highlights the connection between the auth ports in kling-direct.",
+        detail: "With the kling-direct nodes shown here, connect the auth output of Kling AI Authentication to the auth inputs of both generation nodes. This lets you configure authentication in one place. Remove credentials from workflow files before sharing them.",
+      },
+    ],
+    adapt: "Adapt the workflow to your platform",
+    localExample: "You can build a similar workflow on your own platform if it supports API integrations. For example, in an online store, you could select a photo from your product catalog, describe the motion you want, and click Generate Video. Once Kling finishes processing, your system could save the video to your media library for review before publishing.",
     helpTitle: "Need help from a developer or AI?",
     help: "Use the template below when talking to a developer or AI tool. Share public documentation only; never send a real API key in chat.",
     prompt: "Help me integrate an image/video generation API into my application. I use [frontend technology] and [backend technology]. Create the request, task tracking and result display flow; keep the API key in the backend, handle errors and limit costs. Show me how to configure the key using environment variables, but do not ask me to send the real key in chat.",
@@ -170,6 +217,32 @@ export default function KlingApiGuidePage() {
             <ul className="mt-4 list-disc space-y-2 pl-5">
               {text.checklist.map((item) => <li key={item}>{item}</li>)}
             </ul>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">{text.localTitle}</h2>
+            <p className="mt-4">{text.localIntro}</p>
+            <p className="mt-3 text-sm">{text.zoom}</p>
+            {text.workflows.map((workflow, index) => {
+              const [overview, auth] = index === 0 ? [oni, oniAuth] : [comfy, comfyAuth];
+              return (
+                <section key={workflow.title} className="mt-8">
+                  <h3 className="text-lg font-semibold text-foreground">{workflow.title}</h3>
+                  <p className="mt-2">{workflow.description}</p>
+                  <a href={overview.src} target="_blank" rel="noreferrer" className="mt-4 block cursor-zoom-in">
+                    <Image src={overview} alt={workflow.overview} className="h-auto w-full rounded-xl border border-border" />
+                  </a>
+                  <figure className="mt-3 grid items-center gap-4 rounded-xl border border-border bg-surface-muted p-4 sm:grid-cols-2">
+                    <a href={auth.src} target="_blank" rel="noreferrer" className="cursor-zoom-in">
+                      <Image src={auth} alt={workflow.auth} className="h-auto w-full rounded-lg" />
+                    </a>
+                    <figcaption className="text-sm leading-6">{workflow.detail}</figcaption>
+                  </figure>
+                </section>
+              );
+            })}
+            <h3 className="mt-8 text-lg font-semibold text-foreground">{text.adapt}</h3>
+            <p className="mt-2">{text.localExample}</p>
           </section>
 
           <section>
